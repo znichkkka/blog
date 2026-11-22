@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Посты{% endblock %}
+{% block content %}
+    <h1>Посты</h1>
+    <div class="posts-list">
+        {% for post in posts %}
+            <article>
+                <h2>
+                    <a href="{% url 'posts:detail' post_id=post.id %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+                {% if post.description %}
+                    <p>{{ post.description }}</p>
+                {% endif %}
+                <p>{{ post.created_at|date:"d.m.Y H:i" }}</p>
+            </article>
+        {% empty %}
+            <p>Пока нет опубликованных постов.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+    <article class="post-detail">
+        <h1>{{ post.title }}</h1>
+        {% if post.description %}
+            <p>{{ post.description }}</p>
+        {% endif %}
+        <p>{{ post.created_at|date:"d.m.Y H:i" }}</p>
+        <div class="post-content">
+            {{ post.content|linebreaks }}
+        </div>
+        <a href="{% url 'posts:index' %}">Вернуться к списку постов</a>
+    </article>
+{% endblock %}
