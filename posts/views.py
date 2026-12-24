@@ -1,14 +1,53 @@
-from django.db.models import QuerySet
-from django.shortcuts import get_object_or_404, render
-from django.http import HttpRequest, HttpResponse
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponse
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 
+from .forms import PostForm
 from .models import Post
 
-def index(request: HttpRequest) -> HttpResponse:
-    posts: QuerySet['Post'] = Post.objects.all()
-    return render(request,'posts/index.html', {'posts' : posts})
+
+class PostListView(ListView):
+    model = Post
+    template_name = 'posts/index.html'
+    context_object_name = 'posts'
+    ordering = ['-created_at', '-pk']
 
 
-def detail(request: HttpRequest, post_id: int) -> HttpResponse:
-    post: Post = get_object_or_404(Post, id=post_id)
-    return render(request, 'posts/detail.html', {'post' : post})
+class PostDetailView(DetailView):
+    model = Post
+    template_name = 'posts/detail.html'
+    pk_url_kwarg = 'post_id'
+    context_object_name = 'post'
+
+
+class OwnedPostMixin(LoginRequiredMixin):
+    model = Post
+    pk_url_kwarg = 'post_id'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(author=self.request.user)
+
+
+class PostCreateView(LoginRequiredMixin, CreateView):
+    model = Post
+    form_class = PostForm
+    template_name = 'posts/post_form.html'
+    success_url = reverse_lazy('posts:index')
+
+    def form_valid(self, form) -> HttpResponse:
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class PostUpdateView(OwnedPostMixin, UpdateView):
+    form_class = PostForm
+    template_name = 'posts/post_form.html'
+    success_url = reverse_lazy('posts:index')
+    http_method_names = ['get', 'post', 'head', 'options']
+
+
+class PostDeleteView(OwnedPostMixin, DeleteView):
+    template_name = 'posts/post_confirm_delete.html'
+    success_url = reverse_lazy('posts:index')
+    http_method_names = ['get', 'post']

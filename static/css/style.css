@@ -52,7 +52,7 @@ article p {
 .post-content {
     margin: 25px 0;
     line-height: 1.7;
-    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .post-detail {
@@ -63,30 +63,33 @@ article p {
     margin-top: 0;
 }
 
-.post-detail > a {
-    display: inline-block;
-    margin-top: 15px;
-}
-
-.auth-form {
-    max-width: 420px;
+.auth-form,
+.post-form {
     padding: 25px;
     background-color: white;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-.auth-form p {
+.auth-form {
+    max-width: 420px;
+}
+
+.auth-form p,
+.post-form p {
     margin: 0 0 18px;
 }
 
-.auth-form label {
+.auth-form label,
+.post-form label {
     display: block;
     margin-bottom: 6px;
     font-weight: 600;
 }
 
-.auth-form input {
+.auth-form input,
+.post-form input,
+.post-form textarea {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid #ccc;
@@ -94,13 +97,36 @@ article p {
     font: inherit;
 }
 
-.auth-form input:focus {
+.post-form textarea {
+    min-height: 220px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.auth-form input:focus,
+.post-form input:focus,
+.post-form textarea:focus {
     outline: 2px solid #3867a8;
     outline-offset: 1px;
 }
 
-.auth-form button {
-    padding: 11px 20px;
+.auth-form .helptext,
+.post-form .helptext {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #666;
+}
+
+.errorlist {
+    padding-left: 20px;
+    color: #b42318;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
     border: none;
     border-radius: 6px;
     background-color: #3867a8;
@@ -109,19 +135,43 @@ article p {
     cursor: pointer;
 }
 
-.auth-form button:hover {
+.btn:hover {
     background-color: #2c5287;
+    text-decoration: none;
 }
 
-.auth-form .helptext {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    color: #666;
+.btn-danger {
+    background-color: #b42318;
 }
 
-.auth-form .errorlist {
-    padding-left: 20px;
-    color: #b42318;
-    font-size: 14px;
+.btn-danger:hover {
+    background-color: #8f1c13;
+}
+
+.btn-secondary {
+    background-color: #e7eaf0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #d8dde6;
+}
+
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .post-detail,
+    .auth-form,
+    .post-form {
+        padding: 18px;
+    }
 }

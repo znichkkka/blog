@@ -2,17 +2,27 @@
 {% block title %}Посты{% endblock %}
 {% block content %}
     <h1>Посты</h1>
+
+    {% if user.is_authenticated %}
+        <div class="post-actions">
+            <a class="btn" href="{% url 'posts:create' %}">
+                Создать пост
+            </a>
+        </div>
+    {% endif %}
+
     <div class="posts-list">
         {% for post in posts %}
             <article>
                 <h2>
-                    <a href="{% url 'posts:detail' post_id=post.id %}">
+                    <a href="{% url 'posts:detail' post_id=post.pk %}">
                         {{ post.title }}
                     </a>
                 </h2>
                 {% if post.description %}
                     <p>{{ post.description }}</p>
                 {% endif %}
+                <p>Автор: {{ post.author.username }}</p>
                 <p>{{ post.created_at|date:"d.m.Y H:i" }}</p>
             </article>
         {% empty %}

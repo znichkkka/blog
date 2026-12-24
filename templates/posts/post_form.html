@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}
+    {% if object %}Редактирование поста{% else %}Новый пост{% endif %}
+{% endblock %}
+{% block content %}
+    <h1>{% if object %}Редактировать пост{% else %}Создать пост{% endif %}</h1>
+
+    <form method="post" class="post-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="post-actions">
+            <button class="btn" type="submit">Сохранить</button>
+            <a class="btn btn-secondary" href="{% url 'posts:index' %}">
+                Отмена
+            </a>
+        </div>
+    </form>
+{% endblock %}

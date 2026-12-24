@@ -3,13 +3,29 @@
 {% block content %}
     <article class="post-detail">
         <h1>{{ post.title }}</h1>
+
         {% if post.description %}
             <p>{{ post.description }}</p>
         {% endif %}
+
+        <p>Автор: {{ post.author.username }}</p>
         <p>{{ post.created_at|date:"d.m.Y H:i" }}</p>
+
         <div class="post-content">
             {{ post.content|linebreaks }}
         </div>
+
+        {% if user.is_authenticated and user == post.author %}
+            <div class="post-actions">
+                <a class="btn" href="{% url 'posts:edit' post_id=post.pk %}">
+                    Редактировать
+                </a>
+                <a class="btn btn-danger" href="{% url 'posts:delete' post_id=post.pk %}">
+                    Удалить
+                </a>
+            </div>
+        {% endif %}
+
         <a href="{% url 'posts:index' %}">Вернуться к списку постов</a>
     </article>
 {% endblock %}

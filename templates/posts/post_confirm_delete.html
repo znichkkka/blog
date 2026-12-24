@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Удаление поста{% endblock %}
+{% block content %}
+    <article>
+        <h1>Удалить пост?</h1>
+        <p>Пост «{{ object.title }}» будет удалён безвозвратно.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="post-actions">
+                <button class="btn btn-danger" type="submit">Удалить</button>
+                <a class="btn btn-secondary"
+                   href="{% url 'posts:detail' post_id=object.pk %}">
+                    Отмена
+                </a>
+            </div>
+        </form>
+    </article>
+{% endblock %}
