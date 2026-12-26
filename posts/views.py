@@ -32,6 +32,7 @@ class OwnedPostMixin(LoginRequiredMixin):
 
 class MyPostView(OwnedPostMixin, ListView):
     template_name = 'posts/my_posts.html'
+    ordering = ['-created_at', '-pk']
 
 
 class PostCreateView(LoginRequiredMixin, CreateView):
