@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои посты{% endblock %}
+
+{% block content %}
+    <h1>Мои посты</h1>
+
+    <div class="post-actions">
+        <a class="btn" href="{% url 'posts:create' %}">Создать пост</a>
+        <a class="btn btn-secondary" href="{% url 'posts:index' %}">Все посты</a>
+    </div>
+
+    <div class="posts-list">
+        {% for post in object_list %}
+            <article>
+                <h2>
+                    <a href="{% url 'posts:detail' post_id=post.pk %}">
+                        {{ post.title }}
+                    </a>
+                </h2>
+
+                {% if post.description %}
+                    <p>{{ post.description }}</p>
+                {% endif %}
+
+                <p>{{ post.created_at|date:"d.m.Y H:i" }}</p>
+
+                <div class="post-actions">
+                    <a class="btn" href="{% url 'posts:edit' post_id=post.pk %}">
+                        Редактировать
+                    </a>
+                    <a class="btn btn-danger" href="{% url 'posts:delete' post_id=post.pk %}">
+                        Удалить
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <p>У тебя пока нет опубликованных постов.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

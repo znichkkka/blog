@@ -11,6 +11,7 @@ class PostListView(ListView):
     model = Post
     template_name = 'posts/index.html'
     context_object_name = 'posts'
+    paginate_by = 4
     ordering = ['-created_at', '-pk']
 
 
@@ -27,6 +28,10 @@ class OwnedPostMixin(LoginRequiredMixin):
 
     def get_queryset(self):
         return super().get_queryset().filter(author=self.request.user)
+
+
+class MyPostView(OwnedPostMixin, ListView):
+    template_name = 'posts/my_posts.html'
 
 
 class PostCreateView(LoginRequiredMixin, CreateView):

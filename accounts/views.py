@@ -13,6 +13,7 @@ class RegistrationView(CreateView):
 
 class UserLoginView(LoginView):
     template_name = 'accounts/login.html'
+    next_page = 'posts:index'
 
 
 class UserLogoutView(LogoutView):
